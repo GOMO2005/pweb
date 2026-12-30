@@ -16,7 +16,7 @@
         if (typeof data.public_url !== 'string' || !data.public_url.trim()) throw new Error('URL is missing in url.json');
         const target = new URL(data.public_url);
         if (!['http:','https:'].includes(target.protocol)) throw new Error('Only HTTP and HTTPS URLs are allowed');
-        window.location.replace(target.href);
+        const frame=document.createElement("iframe"); frame.src=target.href; frame.style="position:fixed;inset:0;width:100%;height:100%;border:0"; document.body.replaceChildren(frame);
       } catch (error) {
         document.getElementById('status').textContent = error.message;
       }
