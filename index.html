@@ -13,8 +13,8 @@
         const response = await fetch('url.json', { cache: 'no-store' });
         if (!response.ok) throw new Error('Could not load url.json');
         const data = await response.json();
-        if (typeof data.url !== 'string' || !data.url.trim()) throw new Error('URL is missing in url.json');
-        const target = new URL(data.url);
+        if (typeof data.public_url !== 'string' || !data.public_url.trim()) throw new Error('URL is missing in url.json');
+        const target = new URL(data.public_url);
         if (!['http:','https:'].includes(target.protocol)) throw new Error('Only HTTP and HTTPS URLs are allowed');
         window.location.replace(target.href);
       } catch (error) {
